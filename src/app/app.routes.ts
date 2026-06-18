@@ -23,6 +23,7 @@ export const routes: Routes = [
       { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
       {
         path: 'supplier',
+        canActivate: [AuthGuard],
         loadComponent: () => import('./modules/supplier/supplier.component').then(m => m.SupplierComponent),
       },
       {

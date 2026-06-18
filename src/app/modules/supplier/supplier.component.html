@@ -2,7 +2,7 @@
   <!-- Header -->
   <div class="vps-page__header">
     <div>
-      <h1 class="vps-page__title">🖥️ Quản Lý Supplier</h1>
+      <h1 class="vps-page__title">🖥️ Quản Lý Suppliers</h1>
     </div>
     <button class="vps-btn-add" (click)="openAddModal()">
       <span>+</span> Thêm Supplier
@@ -39,7 +39,7 @@
         <!-- Card Header -->
         <div class="vps-card__header">
           <div class="vps-card__avatar" [class.vps-card__avatar--inactive]="!supplier.Status">
-            <img src="/suppiler_logo/{{supplier.Logo}}" alt="supplier logo" />
+            <img src="/suppiler_logo/{{supplier.Logo}}" alt="supplier logo" style="padding: 4px;" />
           </div>
           <div class="vps-card__title-wrap">
             <div class="vps-card__name">{{ supplier.Name }}</div>
@@ -55,26 +55,19 @@
         <!-- Specs Grid -->
         <div class="vps-card__specs">
           <div class="vps-spec">
-            <span class="vps-spec__icon">⚙️</span>
+            <span class="vps-spec__icon">📩</span>
             <div>
               <div class="vps-spec__label">Email</div>
               <div class="vps-spec__value">{{ supplier.Email }}</div>
             </div>
           </div>
           <div class="vps-spec">
-            <span class="vps-spec__icon">🧠</span>
+            <span class="vps-spec__icon">📍</span>
             <div>
               <div class="vps-spec__label">Địa chỉ</div>
               <div class="vps-spec__value">{{ supplier.Location }}</div>
             </div>
           </div>
-          <!-- <div class="vps-spec">
-            <span class="vps-spec__icon">💾</span>
-            <div>
-              <div class="vps-spec__label">Lưu trữ</div>
-              <div class="vps-spec__value">{{ supplier. }}</div>
-            </div>
-          </div> -->
         </div>
 
         <!-- Footer -->
@@ -118,8 +111,8 @@
       <div class="vps-modal__header">
         <div class="vps-modal__header-icon">{{ isEditing ? '✏️' : '➕' }}</div>
         <div>
-          <h2 class="vps-modal__title">{{ isEditing ? 'Chỉnh Sửa Gói VPS' : 'Thêm Gói VPS Mới' }}</h2>
-          <p class="vps-modal__subtitle">{{ isEditing ? 'Cập nhật thông tin gói VPS' : 'Điền thông tin để tạo gói VPS mới' }}</p>
+          <h2 class="vps-modal__title">{{ isEditing ? 'Chỉnh sửa nhà cung cấp' : 'Thêm nhà cung cấp mới' }}</h2>
+          <p class="vps-modal__subtitle">{{ isEditing ? 'Cập nhật thông tin nhà cung cấp' : 'Điền thông tin để tạo nhà cung cấp mới' }}</p>
         </div>
         <button class="vps-modal__close" (click)="closeModal()">✕</button>
       </div>
@@ -130,17 +123,17 @@
         <div class="vps-form-row">
           <div class="vps-form-group">
             <label class="vps-form-label">
-              Tên gói VPS <span class="required">*</span>
+              Email <span class="required">*</span>
             </label>
-            <input type="text" class="vps-form-input" [(ngModel)]="formData.Name"
-              placeholder="VD: SSD Cloud VPS Pro" />
+            <input type="text" class="vps-form-input" [(ngModel)]="formData.Email"
+              placeholder="VD: nhanhoa@gmail.com" />
           </div>
           <div class="vps-form-group">
             <label class="vps-form-label">
-              RAM <span class="required">*</span>
+              Logo <span class="required">*</span>
             </label>
-            <input type="text" class="vps-form-input" [(ngModel)]="formData.RAM"
-              placeholder="VD: 4GB" />
+            <input type="text" class="vps-form-input" [(ngModel)]="formData.Logo"
+              placeholder="VD: nhanhoa.png" />
           </div>
         </div>
 
@@ -148,17 +141,17 @@
         <div class="vps-form-row">
           <div class="vps-form-group">
             <label class="vps-form-label">
-              CPU <span class="required">*</span>
+              Điện thoại <span class="required">*</span>
             </label>
-            <input type="text" class="vps-form-input" [(ngModel)]="formData.CPU"
-              placeholder="VD: 4 Core Xeon E5" />
+            <input type="text" class="vps-form-input" [(ngModel)]="formData.Phone"
+              placeholder="VD: 0355365340" />
           </div>
           <div class="vps-form-group">
             <label class="vps-form-label">
-              Lưu trữ <span class="required">*</span>
+              Name <span class="required">*</span>
             </label>
-            <input type="text" class="vps-form-input" [(ngModel)]="formData.Storage"
-              placeholder="VD: 40GB SSD" />
+            <input type="text" class="vps-form-input" [(ngModel)]="formData.Name"
+              placeholder="VD: Nhân Hòa" />
           </div>
         </div>
 
@@ -166,13 +159,10 @@
         <div class="vps-form-row">
           <div class="vps-form-group">
             <label class="vps-form-label">
-              Giá (₫/tháng) <span class="required">*</span>
+              Địa chỉ <span class="required">*</span>
             </label>
-            <div class="vps-form-price-wrap">
-              <input type="number" class="vps-form-input vps-form-input--price" [(ngModel)]="formData.PricePerMonth"
-                placeholder="150000" min="0" />
-              <span class="vps-form-price-suffix">₫</span>
-            </div>
+            <input type="text" class="vps-form-input" [(ngModel)]="formData.Location"
+              placeholder="VD: Hà Nội" />
           </div>
           <div class="vps-form-group">
             <label class="vps-form-label">Trạng thái</label>
@@ -182,7 +172,7 @@
                 <span class="vps-toggle-slider"></span>
               </label>
               <span class="vps-form-status-text" [class.active]="formData.Status == 1">
-                {{ formData.Status == 1 ? '✅ Đang bán' : '⏸️ Tạm dừng' }}
+                {{ formData.Status == 1 ? '✅ Hoạt động' : '⏸️ Tạm dừng' }}
               </span>
             </div>
           </div>
@@ -204,7 +194,7 @@
       <div class="vps-modal__footer">
         <button class="vps-btn-cancel" [disabled]="loading" (click)="closeModal()">Hủy bỏ</button>
         <button class="vps-btn-save {{btndisable}}" [disabled]="!isFormValid || loading" (click)="save()">
-          {{ isEditing ? '💾 Lưu Thay Đổi' : '➕ Thêm Gói VPS' }}
+          {{ isEditing ? '💾 Lưu Thay Đổi' : '➕ Thêm nhà cung cấp' }}
         </button>
       </div>
     </div>

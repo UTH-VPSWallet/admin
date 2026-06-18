@@ -6,7 +6,7 @@ import { LOCALSTORAGE } from "../../constants/text.constant";
 import { LoginStorage } from "../../models/auth.model";
 import { httpCodes, SupplierStatus, VPSStatus } from "../../constants/enum.constant";
 import { SupplierService } from "../../services/supplier.service";
-import { SupplierGetAllRes } from "../../models/supplier.model";
+import { SupplierCreateReq, SupplierGetAllRes } from "../../models/supplier.model";
 
 
 @Component({
@@ -42,7 +42,7 @@ export class SupplierComponent  {
   ];
 
   // Form model
-  formData: VPSCreateReq = this.getEmptyVPS();
+  formData: SupplierCreateReq = this.getEmptyVPS();
 
   suppliers: SupplierGetAllRes[] = [];
 
@@ -62,20 +62,17 @@ export class SupplierComponent  {
   async BindData(): Promise<void>{
     const suppliers = await this.supplierService.GetAll();
     if(suppliers.Status == httpCodes.OK) this.suppliers = suppliers.Data;
-    console.log("this.suppliers", this.suppliers)
     this.cdr.detectChanges();
   }
 
-  getEmptyVPS(): VPSCreateReq {
+  getEmptyVPS(): SupplierCreateReq {
     return {
-      ID: 0,
+      Email: '',
+      Logo: '',
+      Phone: '',
       Name: '',
-      CPU: '',
-      RAM: '',
-      Storage: '',
-      PricePerMonth: 0,
-      Status: 1,
-      Email: ''
+      Location : '',
+      Status: 0,
     };
   }
 
@@ -88,12 +85,12 @@ export class SupplierComponent  {
 
   // Open edit modal
   openEditModal(vps: VPSGetAllRes) {
-    this.isEditing = true;
-    this.formData = { 
-      ...vps,
-      Email: this.auth.Email
-    };
-    this.showModal = true;
+    // this.isEditing = true;
+    // this.formData = { 
+    //   ...vps,
+    //   Email: this.auth.Email
+    // };
+    // this.showModal = true;
   }
 
   // Close modal
@@ -103,15 +100,21 @@ export class SupplierComponent  {
 
   // Save (add or edit)
   async save() {
-    this.formData.Email = this.auth.Email;
+    this.loading = true;
     if(this.formData.Status) this.formData.Status = 1;
     else this.formData.Status = 0;
-    if (!this.formData.Name.trim() || !this.formData.CPU.trim() || !this.formData.RAM.trim()
-      || !this.formData.Storage.trim() || !this.formData.Email.trim() || !this.formData.PricePerMonth) {
+    if (!this.formData.Email.trim() || !this.formData.Name.trim() || !this.formData.Phone.trim()
+      || !this.formData.Location.trim() || !this.formData.Logo.trim()) {
       this.showToast('Vui lòng điền đầy đủ các trường bắt buộc!', 'error');
       return;
     }
-    this.loading = true;
+    const save = await this.supplierService.Create(this.formData);
+    this.loading = false;
+    if(save.Status == httpCodes.OK) {
+      this.BindData();
+      this.closeModal();
+      return;
+    }
     this.btndisable = 'vps-btn--disabled';
     // if (this.isEditing) {
     //   const edit = await this.vpsService.Edit(this.formData);
@@ -128,9 +131,9 @@ export class SupplierComponent  {
     //     this.BindData();
     //   } 
     // }
-    this.loading = false;
+    
     this.btndisable = '';
-    this.closeModal();
+    this.showToast(save.Message, 'error');
   }
 
   // Open delete confirmation
@@ -174,11 +177,11 @@ export class SupplierComponent  {
   // Form validation
   get isFormValid(): boolean {
     return !!(
+      this.formData.Email.trim() &&
+      this.formData.Logo.trim() &&
+      this.formData.Phone.trim() &&
       this.formData.Name.trim() &&
-      this.formData.CPU.trim() &&
-      this.formData.RAM.trim() &&
-      this.formData.Storage.trim() &&
-      this.formData.PricePerMonth > 0
+      this.formData.Location.trim()
     );
   }
 }

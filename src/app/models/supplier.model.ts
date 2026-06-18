@@ -18,3 +18,12 @@ export interface SupplierGetAllRes {
     Location : string;
     Status: number;
 }
+
+export interface SupplierCreateReq {
+    Email: string;
+    Logo: string;
+    Phone: string;
+    Name: string;
+    Location : string;
+    Status: number;
+}

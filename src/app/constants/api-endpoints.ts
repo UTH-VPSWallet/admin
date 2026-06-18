@@ -23,6 +23,8 @@ export const API_ENDPOINTS =  {
   SUPPLIER: {
     CONTROLLER: API_URL  + "supplier/admin/",
     GET_ALL: 'get-all',
+    CREATE: 'create',
+    //
     LOGIN: 'login',
     CHANGE_PASS: 'change-pass',
     FORGOT_PASS: 'forgot-pass'
