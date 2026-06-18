@@ -10,7 +10,7 @@ import { LOCALSTORAGE } from "../constants/text.constant";
 export class AuthService extends ApiService {
 
     async login(req: LoginReq) {
-        const url = API_ENDPOINTS.SUPPLIER.CONTROLLER + API_ENDPOINTS.SUPPLIER.LOGIN;
+        const url = API_ENDPOINTS.ADMIN.CONTROLLER + API_ENDPOINTS.ADMIN.LOGIN;
         return lastValueFrom(this.post<LoginRes>(url, req));
     }
 

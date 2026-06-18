@@ -36,3 +36,9 @@ export enum VPSStatus {
     Pause = 2,
     Disable = 0
 }
+
+export enum SupplierStatus {
+    Enable = 200,
+    Pause = 2,
+    Disable = 0
+}

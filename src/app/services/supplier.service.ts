@@ -3,10 +3,15 @@ import { lastValueFrom } from "rxjs";
 import { API_ENDPOINTS } from "../constants/api-endpoints";
 import { ApiService } from "./api.service";
 import { Res, ResData } from "../models/res.model";
-import { ChangePassReq, ForgotPassReq, ForgotPassRes } from "../models/supplier.model";
+import { ChangePassReq, ForgotPassReq, ForgotPassRes, SupplierGetAllRes } from "../models/supplier.model";
 
 @Injectable({ providedIn: 'root' })
 export class SupplierService extends ApiService {
+
+  async GetAll(): Promise<ResData<SupplierGetAllRes[]>> {
+    const url = API_ENDPOINTS.SUPPLIER.CONTROLLER + API_ENDPOINTS.SUPPLIER.GET_ALL;
+    return await lastValueFrom(this.get<ResData<SupplierGetAllRes[]>>(url));
+  }
 
     async ChangePass(req: ChangePassReq): Promise<Res> {
         const url = API_ENDPOINTS.SUPPLIER.CONTROLLER + API_ENDPOINTS.SUPPLIER.CHANGE_PASS;

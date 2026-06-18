@@ -22,6 +22,10 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
       {
+        path: 'supplier',
+        loadComponent: () => import('./modules/supplier/supplier.component').then(m => m.SupplierComponent),
+      },
+      {
         path: 'orders',
         loadComponent: () => import('./modules/orders/orders.component').then(m => m.OrdersComponent),
       },

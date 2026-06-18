@@ -16,8 +16,13 @@ export const HTTP_STATUS = {
 export const API_URL = environment.API_URL;
 
 export const API_ENDPOINTS =  {
+  ADMIN: {
+    CONTROLLER: API_URL  + "admin/",
+    LOGIN: 'login'
+  },
   SUPPLIER: {
-    CONTROLLER: API_URL  + "supplier/",
+    CONTROLLER: API_URL  + "supplier/admin/",
+    GET_ALL: 'get-all',
     LOGIN: 'login',
     CHANGE_PASS: 'change-pass',
     FORGOT_PASS: 'forgot-pass'

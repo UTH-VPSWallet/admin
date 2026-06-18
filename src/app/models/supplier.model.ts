@@ -10,3 +10,11 @@ export interface ForgotPassReq {
 export interface ForgotPassRes { 
     NewPass: string,
 }
+
+export interface SupplierGetAllRes {
+    Email: string;
+    Name: string;
+    Logo: string;
+    Location : string;
+    Status: number;
+}

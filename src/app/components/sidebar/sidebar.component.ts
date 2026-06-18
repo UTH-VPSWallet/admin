@@ -19,6 +19,7 @@ export class SidebarComponent {
   ];
 
   manageItems: NavItem[] = [
+    { label: 'Suppiler', icon: '🏢', route: '/supplier' },
     { label: 'VPS', icon: '🖥️', route: '/vps' },
     { label: 'Đơn Hàng', icon: '📋', route: '/orders', badge: 5 }
   ];

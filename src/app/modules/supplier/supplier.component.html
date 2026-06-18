@@ -1,0 +1,245 @@
+<div class="vps-page">
+  <!-- Header -->
+  <div class="vps-page__header">
+    <div>
+      <h1 class="vps-page__title">🖥️ Quản Lý Supplier</h1>
+    </div>
+    <button class="vps-btn-add" (click)="openAddModal()">
+      <span>+</span> Thêm Supplier
+    </button>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="vps-toolbar">
+    <div class="vps-search-wrap">
+      <span class="vps-search-icon">🔍</span>
+      <input [(ngModel)]="search" type="text" placeholder="Tìm kiếm nhà cung cấp..."
+        class="vps-search-input" />
+    </div>
+    <div class="vps-stats-mini">
+      <div class="vps-stat-pill">
+        <span class="vps-stat-pill__icon">📦</span>
+        <span>{{ suppliers.length }} nhà cung cấp</span>
+      </div>
+      <div class="vps-stat-pill vps-stat-pill--green">
+        <span class="vps-stat-pill__icon">✅</span>
+        <span>{{ suppliers.filter(supplier => supplier.Status == supplierStatus.Enable).length }} đang hoạt động</span>
+      </div>
+      <div class="vps-stat-pill vps-stat-pill--amber">
+        <span class="vps-stat-pill__icon">⏸️</span>
+        <span>{{ suppliers.filter(vps => vps.Status == supplierStatus.Disable).length }} tạm dừng</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VPS Cards Grid -->
+  <div class="vps-grid">
+    @for (supplier of suppliers; track supplier.Email) {
+      <div class="vps-card" [class.vps-card--inactive]="!supplier.Status">
+        <!-- Card Header -->
+        <div class="vps-card__header">
+          <div class="vps-card__avatar" [class.vps-card__avatar--inactive]="!supplier.Status">
+            <img src="/suppiler_logo/{{supplier.Logo}}" alt="supplier logo" />
+          </div>
+          <div class="vps-card__title-wrap">
+            <div class="vps-card__name">{{ supplier.Name }}</div>
+          </div>
+          <div class="vps-card__status-wrap">
+            <button class="vps-status-toggle" [class.active]="supplier.Status">
+              <span class="vps-status-toggle__dot"></span>
+              <span class="vps-status-toggle__label">{{ supplier.Status ? 'Đang hoạt động' : 'Tạm dừng' }}</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Specs Grid -->
+        <div class="vps-card__specs">
+          <div class="vps-spec">
+            <span class="vps-spec__icon">⚙️</span>
+            <div>
+              <div class="vps-spec__label">Email</div>
+              <div class="vps-spec__value">{{ supplier.Email }}</div>
+            </div>
+          </div>
+          <div class="vps-spec">
+            <span class="vps-spec__icon">🧠</span>
+            <div>
+              <div class="vps-spec__label">Địa chỉ</div>
+              <div class="vps-spec__value">{{ supplier.Location }}</div>
+            </div>
+          </div>
+          <!-- <div class="vps-spec">
+            <span class="vps-spec__icon">💾</span>
+            <div>
+              <div class="vps-spec__label">Lưu trữ</div>
+              <div class="vps-spec__value">{{ supplier. }}</div>
+            </div>
+          </div> -->
+        </div>
+
+        <!-- Footer -->
+        <!-- <div class="vps-card__footer">
+          <div class="vps-card__pricing">
+            <div class="vps-card__price">{{ vps.PricePerMonth.toLocaleString('vi-VN') }}₫<span class="vps-card__price-sub">/tháng</span></div>
+          </div>
+          <div class="vps-card__actions">
+            <button class="vps-action-btn vps-action-btn--edit" title="Chỉnh sửa" (click)="openEditModal(vps)">
+              ✏️
+            </button>
+            <button class="vps-action-btn vps-action-btn--delete" title="Xóa" (click)="openDeleteConfirm(vps)">
+              🗑️
+            </button>
+          </div>
+        </div> -->
+      </div>
+    }
+  </div>
+
+  <!-- Empty state -->
+  @if (filtered.length === 0) {
+    <div class="vps-empty">
+      <div class="vps-empty__icon">🔍</div>
+      <div class="vps-empty__title">Không tìm thấy gói VPS nào</div>
+      <div class="vps-empty__sub">Thử tìm kiếm với từ khóa khác hoặc thêm gói VPS mới</div>
+      <button class="vps-btn-add" style="margin-top: 1rem;" (click)="openAddModal()">
+        <span>+</span> Thêm Gói VPS Mới
+      </button>
+    </div>
+  }
+</div>
+
+<!-- ============================================ -->
+<!-- Add/Edit Modal -->
+<!-- ============================================ -->
+@if (showModal) {
+  <div class="vps-modal-overlay" (click)="closeModal()">
+    <div class="vps-modal" (click)="$event.stopPropagation()">
+      <!-- Modal Header -->
+      <div class="vps-modal__header">
+        <div class="vps-modal__header-icon">{{ isEditing ? '✏️' : '➕' }}</div>
+        <div>
+          <h2 class="vps-modal__title">{{ isEditing ? 'Chỉnh Sửa Gói VPS' : 'Thêm Gói VPS Mới' }}</h2>
+          <p class="vps-modal__subtitle">{{ isEditing ? 'Cập nhật thông tin gói VPS' : 'Điền thông tin để tạo gói VPS mới' }}</p>
+        </div>
+        <button class="vps-modal__close" (click)="closeModal()">✕</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="vps-modal__body">
+        <!-- Name & RAM -->
+        <div class="vps-form-row">
+          <div class="vps-form-group">
+            <label class="vps-form-label">
+              Tên gói VPS <span class="required">*</span>
+            </label>
+            <input type="text" class="vps-form-input" [(ngModel)]="formData.Name"
+              placeholder="VD: SSD Cloud VPS Pro" />
+          </div>
+          <div class="vps-form-group">
+            <label class="vps-form-label">
+              RAM <span class="required">*</span>
+            </label>
+            <input type="text" class="vps-form-input" [(ngModel)]="formData.RAM"
+              placeholder="VD: 4GB" />
+          </div>
+        </div>
+
+        <!-- CPU & Storage -->
+        <div class="vps-form-row">
+          <div class="vps-form-group">
+            <label class="vps-form-label">
+              CPU <span class="required">*</span>
+            </label>
+            <input type="text" class="vps-form-input" [(ngModel)]="formData.CPU"
+              placeholder="VD: 4 Core Xeon E5" />
+          </div>
+          <div class="vps-form-group">
+            <label class="vps-form-label">
+              Lưu trữ <span class="required">*</span>
+            </label>
+            <input type="text" class="vps-form-input" [(ngModel)]="formData.Storage"
+              placeholder="VD: 40GB SSD" />
+          </div>
+        </div>
+
+        <!-- Price & Status row -->
+        <div class="vps-form-row">
+          <div class="vps-form-group">
+            <label class="vps-form-label">
+              Giá (₫/tháng) <span class="required">*</span>
+            </label>
+            <div class="vps-form-price-wrap">
+              <input type="number" class="vps-form-input vps-form-input--price" [(ngModel)]="formData.PricePerMonth"
+                placeholder="150000" min="0" />
+              <span class="vps-form-price-suffix">₫</span>
+            </div>
+          </div>
+          <div class="vps-form-group">
+            <label class="vps-form-label">Trạng thái</label>
+            <div class="vps-form-status-toggle">
+              <label class="vps-toggle-switch">
+                <input type="checkbox" [(ngModel)]="formData.Status" />
+                <span class="vps-toggle-slider"></span>
+              </label>
+              <span class="vps-form-status-text" [class.active]="formData.Status == 1">
+                {{ formData.Status == 1 ? '✅ Đang bán' : '⏸️ Tạm dừng' }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- @if (isEditing) {
+          <div class="vps-form-row">
+            <div class="vps-form-group">
+              <label class="vps-form-label">Số đơn đã bán</label>
+              <input type="number" class="vps-form-input" [(ngModel)]="formData.sold"
+                placeholder="0" min="0" />
+            </div>
+            <div class="vps-form-group"></div>
+          </div>
+        } -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="vps-modal__footer">
+        <button class="vps-btn-cancel" [disabled]="loading" (click)="closeModal()">Hủy bỏ</button>
+        <button class="vps-btn-save {{btndisable}}" [disabled]="!isFormValid || loading" (click)="save()">
+          {{ isEditing ? '💾 Lưu Thay Đổi' : '➕ Thêm Gói VPS' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ============================================ -->
+<!-- Delete Confirmation Modal -->
+<!-- ============================================ -->
+@if (showDeleteConfirm) {
+  <div class="vps-modal-overlay" (click)="closeDeleteConfirm()">
+    <div class="vps-delete-modal" (click)="$event.stopPropagation()">
+      <div class="vps-delete-modal__icon">⚠️</div>
+      <h3 class="vps-delete-modal__title">Xác Nhận Xóa</h3>
+      <p class="vps-delete-modal__desc">
+        Bạn có chắc chắn muốn xóa gói VPS <strong>"{{ deleteTargetName }}"</strong>?
+        <br/>Hành động này không thể hoàn tác.
+      </p>
+      <div class="vps-delete-modal__actions">
+        <button class="vps-btn-cancel" (click)="closeDeleteConfirm()">Không, giữ lại</button>
+        <button class="vps-btn-delete" (click)="confirmDelete()">🗑️ Xóa gói VPS</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ============================================ -->
+<!-- Toast Notification -->
+<!-- ============================================ -->
+@if (toast) {
+  <div class="vps-toast" [class]="'vps-toast--' + toast.type">
+    <span class="vps-toast__icon">
+      {{ toast.type === 'success' ? '✅' : toast.type === 'error' ? '❌' : 'ℹ️' }}
+    </span>
+    <span class="vps-toast__message">{{ toast.message }}</span>
+    <button class="vps-toast__close" (click)="toast = null">✕</button>
+  </div>
+}
