@@ -15,6 +15,7 @@ export interface SupplierGetAllRes {
     Email: string;
     Name: string;
     Logo: string;
+    Phone: string;
     Location : string;
     Status: number;
 }
@@ -24,6 +25,24 @@ export interface SupplierCreateReq {
     Logo: string;
     Phone: string;
     Name: string;
+    Location : string;
+    Status: number;
+}
+
+export interface SupplierUpdateReq {
+    Email: string;
+    Logo: string;
+    Phone: string;
+    Name: string;
+    Location : string;
+    Status: number;
+}
+
+export interface SupplierUpdateReq {
+    Email: string;
+    Name: string;
+    Phone: string;
+    Logo: string;
     Location : string;
     Status: number;
 }

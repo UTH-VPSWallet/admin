@@ -6,7 +6,7 @@ import { LOCALSTORAGE } from "../../constants/text.constant";
 import { LoginStorage } from "../../models/auth.model";
 import { httpCodes, SupplierStatus, VPSStatus } from "../../constants/enum.constant";
 import { SupplierService } from "../../services/supplier.service";
-import { SupplierCreateReq, SupplierGetAllRes } from "../../models/supplier.model";
+import { SupplierCreateReq, SupplierGetAllRes, SupplierUpdateReq } from "../../models/supplier.model";
 
 
 @Component({
@@ -84,13 +84,17 @@ export class SupplierComponent  {
   }
 
   // Open edit modal
-  openEditModal(vps: VPSGetAllRes) {
-    // this.isEditing = true;
-    // this.formData = { 
-    //   ...vps,
-    //   Email: this.auth.Email
-    // };
-    // this.showModal = true;
+  async openEditModal(supplier: SupplierGetAllRes) {
+    this.isEditing = true;
+    this.formData = {
+      Email: supplier.Email,
+      Logo: supplier.Logo,
+      Phone: supplier.Phone,
+      Name: supplier.Name,
+      Location: supplier.Location,
+      Status: supplier.Status
+    };
+    this.showModal = true;
   }
 
   // Close modal
@@ -108,38 +112,33 @@ export class SupplierComponent  {
       this.showToast('Vui lòng điền đầy đủ các trường bắt buộc!', 'error');
       return;
     }
-    const save = await this.supplierService.Create(this.formData);
-    this.loading = false;
-    if(save.Status == httpCodes.OK) {
-      this.BindData();
-      this.closeModal();
-      return;
-    }
-    this.btndisable = 'vps-btn--disabled';
-    // if (this.isEditing) {
-    //   const edit = await this.vpsService.Edit(this.formData);
-    //   if(edit.Status == httpCodes.OK){
-    //     this.showToast(`Đã cập nhật gói VPS "${this.formData.Name}" thành công!`, 'success');
-    //     this.closeModal();
-    //     this.BindData();
-    //   }
-    // } else {
-    //   const save = await this.vpsService.Add(this.formData);
-    //   if(save.Status == httpCodes.OK){
-    //     this.showToast(`Đã thêm gói VPS "${this.formData.Name}" thành công!`, 'success');
-    //     this.closeModal();
-    //     this.BindData();
-    //   } 
-    // }
     
+    this.btndisable = 'vps-btn--disabled';
+    if (this.isEditing) {
+      const edit = await this.supplierService.Update(this.formData);
+      if(edit.Status == httpCodes.OK){
+        this.showToast(`Đã cập nhật gói VPS "${this.formData.Name}" thành công!`, 'success');
+        this.closeModal();
+        this.BindData();
+      }
+      else this.showToast(edit.Message, 'error');
+    } else {
+      const save = await this.supplierService.Create(this.formData);
+      if(save.Status == httpCodes.OK){
+        this.showToast(`Đã thêm gói VPS "${this.formData.Name}" thành công!`, 'success');
+        this.closeModal();
+        this.BindData();
+      } 
+      else this.showToast(save.Message, 'error');
+    }
+    this.loading = false;
     this.btndisable = '';
-    this.showToast(save.Message, 'error');
   }
 
   // Open delete confirmation
-  openDeleteConfirm(vps: VPSGetAllRes) {
-    this.deleteTargetId = vps.ID;
-    this.deleteTargetName = vps.Name;
+  openDeleteConfirm(supplier: SupplierGetAllRes) {
+    // this.deleteTargetId = vps.ID;
+    // this.deleteTargetName = vps.Name;
     this.showDeleteConfirm = true;
   }
 
