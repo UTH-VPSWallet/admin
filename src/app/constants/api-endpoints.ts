@@ -25,6 +25,7 @@ export const API_ENDPOINTS =  {
     GET_ALL: 'get-all',
     CREATE: 'create',
     UPDATE: 'update',
+    REMOVE: 'remove',
     //
     LOGIN: 'login',
     CHANGE_PASS: 'change-pass',

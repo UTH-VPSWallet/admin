@@ -24,7 +24,7 @@ export class SupplierComponent  {
   showModal = false;
   showDeleteConfirm = false;
   isEditing = false;
-  deleteTargetId = 0;
+  deleteTargetId = '';
   deleteTargetName = '';
   loading: boolean = false;
   btndisable: string = '';
@@ -137,15 +137,15 @@ export class SupplierComponent  {
 
   // Open delete confirmation
   openDeleteConfirm(supplier: SupplierGetAllRes) {
-    // this.deleteTargetId = vps.ID;
-    // this.deleteTargetName = vps.Name;
+    this.deleteTargetId = supplier.Email;
+    this.deleteTargetName = supplier.Name;
     this.showDeleteConfirm = true;
   }
 
   // Close delete confirmation
   closeDeleteConfirm() {
     this.showDeleteConfirm = false;
-    this.deleteTargetId = 0;
+    this.deleteTargetId = '';
     this.deleteTargetName = '';
   }
 
@@ -153,13 +153,13 @@ export class SupplierComponent  {
   async confirmDelete() {
     this.loading = true;
     this.btndisable = 'vps-btn--disabled';
-    // this.vpss = this.vpss.filter(p => p.ID !== this.deleteTargetId);
-    // const del = await this.vpsService.Remove({ID: this.deleteTargetId})
-    // if(del.Status == httpCodes.OK){
-    //   this.showToast(`Đã xóa gói VPS "${this.deleteTargetName}" thành công!`, 'success');
-    //   this.closeDeleteConfirm();
-    //   this.BindData();
-    // }
+    this.suppliers = this.suppliers.filter(p => p.Email !== this.deleteTargetId);
+    const del = await this.supplierService.Remove({Email: this.deleteTargetId})
+    if(del.Status == httpCodes.OK){
+      this.showToast(`Đã xóa nhà cung cấp "${this.deleteTargetName}" thành công!`, 'success');
+      this.closeDeleteConfirm();
+      this.BindData();
+    }
     this.loading = false;
     this.btndisable = '';
   }

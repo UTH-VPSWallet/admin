@@ -38,11 +38,6 @@ export interface SupplierUpdateReq {
     Status: number;
 }
 
-export interface SupplierUpdateReq {
+export interface SupplierDeleteReq {
     Email: string;
-    Name: string;
-    Phone: string;
-    Logo: string;
-    Location : string;
-    Status: number;
 }

@@ -3,7 +3,7 @@ import { lastValueFrom } from "rxjs";
 import { API_ENDPOINTS } from "../constants/api-endpoints";
 import { ApiService } from "./api.service";
 import { Res, ResData } from "../models/res.model";
-import { ChangePassReq, ForgotPassReq, ForgotPassRes, SupplierCreateReq, SupplierGetAllRes, SupplierUpdateReq } from "../models/supplier.model";
+import { ChangePassReq, ForgotPassReq, ForgotPassRes, SupplierCreateReq, SupplierDeleteReq, SupplierGetAllRes, SupplierUpdateReq } from "../models/supplier.model";
 
 @Injectable({ providedIn: 'root' })
 export class SupplierService extends ApiService {
@@ -18,6 +18,10 @@ export class SupplierService extends ApiService {
   }
   async Update(req: SupplierUpdateReq): Promise<Res> {
     const url = API_ENDPOINTS.SUPPLIER.CONTROLLER + API_ENDPOINTS.SUPPLIER.UPDATE;
+    return await lastValueFrom(this.post<Res>(url, req));
+  }
+  async Remove(req: SupplierDeleteReq): Promise<Res> {
+    const url = API_ENDPOINTS.SUPPLIER.CONTROLLER + API_ENDPOINTS.SUPPLIER.REMOVE;
     return await lastValueFrom(this.post<Res>(url, req));
   }
 
