@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "supplier": {
+    "admin": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -57,10 +57,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "supplier:build:production"
+              "buildTarget": "admin:build:production"
             },
             "development": {
-              "buildTarget": "supplier:build:development"
+              "buildTarget": "admin:build:development"
             }
           },
           "defaultConfiguration": "development",
