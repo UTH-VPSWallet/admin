@@ -30,7 +30,8 @@ export interface Order {
 export class OrdersComponent {
   search = '';
   statusFilter = '';
-  headers = ['Mã ĐH', 'Khách hàng', 'Sản phẩm', 'Giá trị', 'Ngày tạo', 'Trạng thái', 'Thao tác'];
+  // headers = ['Mã ĐH', 'Khách hàng', 'Sản phẩm', 'Giá trị', 'Ngày tạo', 'Trạng thái', 'Thao tác'];
+  headers = ['Mã ĐH', 'Khách hàng', 'Sản phẩm', 'Giá trị', 'Ngày tạo', 'Trạng thái'];
 
   // ─── Add dialog ───────────────────────────────────────────────
   showAddDialog = false;

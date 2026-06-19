@@ -5,10 +5,10 @@
       <h1 style="font-size: 1.1rem; font-weight: 700; color: #0f172a;">📋 Quản Lý Đơn Hàng</h1>
       <p style="font-size: 13px; color: #64748b; margin-top: 2px;">{{ filtered.length }} đơn hàng</p>
     </div>
-    <button (click)="openAddDialog()"
+    <!-- <button (click)="openAddDialog()"
       style="background: #22c55e; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px;">
       ＋ Thêm Order
-    </button>
+    </button> -->
   </div>
 
   <!-- Filters -->
@@ -18,11 +18,11 @@
     <select [(ngModel)]="statusFilter"
       style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.5rem 0.75rem; font-size: 13px; outline: none;">
       <option value="">Tất cả trạng thái</option>
-      <option value="active">Hoạt động</option>
-      <option value="pending">Chờ xử lý</option>
-      <option value="paid">Đã thanh toán</option>
-      <option value="expired">Hết hạn</option>
-      <option value="cancelled">Đã hủy</option>
+      <option value="0">Hoạt động</option>
+      <option value="1">Chờ xử lý</option>
+      <option value="2">Đã thanh toán</option>
+      <option value="3">Hết hạn</option>
+      <option value="4">Đã hủy</option>
     </select>
   </div>
 
@@ -54,7 +54,7 @@
             <td style="padding: 0.85rem 1rem;">
               <span class="status-badge" [class]="'status-' + o.Status">{{ statusLabel(o.Status) }}</span>
             </td>
-            <td style="padding: 0.85rem 1rem; white-space: nowrap; display: flex; gap: 6px; align-items: center;">
+            <!-- <td style="padding: 0.85rem 1rem; white-space: nowrap; display: flex; gap: 6px; align-items: center;">
               <button (click)="openEditDialog(o)"
                 style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 4px 10px; font-size: 12px; cursor: pointer; color: #2563eb; font-weight: 500;">
                 ✏️ Sửa
@@ -63,7 +63,7 @@
                 style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 4px 10px; font-size: 12px; cursor: pointer; color: #dc2626; font-weight: 500;">
                 🗑️ Xóa
               </button>
-            </td>
+            </td> -->
           </tr>
         }
       </tbody>
