@@ -24,15 +24,4 @@ export class SupplierService extends ApiService {
     const url = API_ENDPOINTS.SUPPLIER.CONTROLLER + API_ENDPOINTS.SUPPLIER.REMOVE;
     return await lastValueFrom(this.post<Res>(url, req));
   }
-
-  //
-
-    async ChangePass(req: ChangePassReq): Promise<Res> {
-        const url = API_ENDPOINTS.SUPPLIER.CONTROLLER + API_ENDPOINTS.SUPPLIER.CHANGE_PASS;
-        return await lastValueFrom(this.post<Res>(url, req));
-    }
-    async ForgotPass(req: ForgotPassReq): Promise<ResData<ForgotPassRes>> {
-        const url = API_ENDPOINTS.SUPPLIER.CONTROLLER + API_ENDPOINTS.SUPPLIER.FORGOT_PASS;
-        return await lastValueFrom(this.post<ResData<ForgotPassRes>>(url, req));
-    }
 }

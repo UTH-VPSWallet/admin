@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { VPSService } from "../../services/vps.service";
-import { VPSCreateReq, VPSGetAllReq, VPSGetAllRes, VPSUpdateReq } from "../../models/vps.model";
+import { VPSCreateReq, VPSGetAllRes, VPSUpdateReq } from "../../models/vps.model";
 import { LOCALSTORAGE } from "../../constants/text.constant";
 import { LoginStorage } from "../../models/auth.model";
 import { httpCodes, VPSStatus } from "../../constants/enum.constant";
@@ -60,8 +60,7 @@ export class VPSComponent  {
   async BindData(): Promise<void>{
     const local = localStorage.getItem(LOCALSTORAGE.AUTH);
     if(local) this.auth = JSON.parse(local);
-    const vpsReq: VPSGetAllReq = { Email: this.auth.Email };
-    const vps = await this.vpsService.GetAll(vpsReq);
+    const vps = await this.vpsService.GetAll();
     if(vps.Status == httpCodes.OK) this.vpss = vps.Data;
     this.cdr.detectChanges();
   }

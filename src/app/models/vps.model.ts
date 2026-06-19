@@ -1,4 +1,3 @@
-export interface VPSGetAllReq { Email: string }
 export interface VPSGetAllRes {
     ID: number;
     Name: string;

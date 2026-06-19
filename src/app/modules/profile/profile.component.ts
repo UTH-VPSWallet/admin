@@ -61,12 +61,12 @@ export class ProfileComponent implements OnInit {
       PassNew: newPassword
     };
     this.loading = true;
-    const changePass = await this.supplierService.ChangePass(req);
-    this.loading = false;
-    if(changePass.Status === httpCodes.OK) this.router.navigate(['/login']);
-    else{
-      this.errorMessage = changePass.Message || 'Đổi mật khẩu thất bại!';
-      this.cdr.detectChanges();
-    }
+    // const changePass = await this.supplierService.ChangePass(req);
+    // this.loading = false;
+    // if(changePass.Status === httpCodes.OK) this.router.navigate(['/login']);
+    // else{
+    //   this.errorMessage = changePass.Message || 'Đổi mật khẩu thất bại!';
+    //   this.cdr.detectChanges();
+    // }
   }
 }

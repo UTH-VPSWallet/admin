@@ -9,11 +9,6 @@ export const routes: Routes = [
     path: 'login',
     loadComponent: () => import('./modules/login/login.component').then(m => m.LoginComponent),
   },
-  {
-    path: 'forgot-password',
-    loadComponent: () => import('./modules/forgot-password/forgot-password.component').then(m => m.ForgotPasswordComponent),
-  },
-
   // Dashboard & management pages — wrapped in MainLayoutComponent (sidebar + topbar)
   {
     path: '',

@@ -1,12 +1,9 @@
 import { ChangeDetectorRef, Component } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { VPSService } from "../../services/vps.service";
-import { VPSCreateReq, VPSGetAllReq, VPSGetAllRes, VPSUpdateReq } from "../../models/vps.model";
-import { LOCALSTORAGE } from "../../constants/text.constant";
 import { LoginStorage } from "../../models/auth.model";
-import { httpCodes, SupplierStatus, VPSStatus } from "../../constants/enum.constant";
+import { httpCodes, SupplierStatus } from "../../constants/enum.constant";
 import { SupplierService } from "../../services/supplier.service";
-import { SupplierCreateReq, SupplierGetAllRes, SupplierUpdateReq } from "../../models/supplier.model";
+import { SupplierCreateReq, SupplierGetAllRes } from "../../models/supplier.model";
 
 
 @Component({
