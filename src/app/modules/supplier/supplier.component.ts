@@ -5,7 +5,6 @@ import { httpCodes, SupplierStatus } from "../../constants/enum.constant";
 import { SupplierService } from "../../services/supplier.service";
 import { SupplierCreateReq, SupplierGetAllRes } from "../../models/supplier.model";
 
-
 @Component({
   selector: 'vw-vps',
   standalone: true,
@@ -25,24 +24,10 @@ export class SupplierComponent  {
   deleteTargetName = '';
   loading: boolean = false;
   btndisable: string = '';
-
-  // Toast notification
   toast: { message: string; type: 'success' | 'error' | 'info' } | null = null;
   private toastTimer: any;
-
-  // Available providers and locations for the form
-  providerOptions = ['Nhân Hòa', 'VNPT Cloud', 'Viettel IDC', 'FPT Telecom', 'VinaHost', 'PA Vietnam'];
-  locationOptions = [
-    { value: 'HN', label: 'Hà Nội' },
-    { value: 'SG', label: 'TP.HCM' },
-    { value: 'DN', label: 'Đà Nẵng' },
-  ];
-
-  // Form model
   formData: SupplierCreateReq = this.getEmptyVPS();
-
   suppliers: SupplierGetAllRes[] = [];
-
   get filtered() {
     return this.suppliers.filter(vps => !this.search || vps.Name.toLowerCase().includes(this.search.toLowerCase()));
   }
@@ -114,7 +99,7 @@ export class SupplierComponent  {
     if (this.isEditing) {
       const edit = await this.supplierService.Update(this.formData);
       if(edit.Status == httpCodes.OK){
-        this.showToast(`Đã cập nhật gói VPS "${this.formData.Name}" thành công!`, 'success');
+        this.showToast(`Đã cập nhật nhà cung cấp"${this.formData.Name}" thành công!`, 'success');
         this.closeModal();
         this.BindData();
       }
@@ -122,7 +107,7 @@ export class SupplierComponent  {
     } else {
       const save = await this.supplierService.Create(this.formData);
       if(save.Status == httpCodes.OK){
-        this.showToast(`Đã thêm gói VPS "${this.formData.Name}" thành công!`, 'success');
+        this.showToast(`Đã thêm nhà cung cấp "${this.formData.Name}" thành công!`, 'success');
         this.closeModal();
         this.BindData();
       } 
