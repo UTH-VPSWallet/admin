@@ -26,10 +26,6 @@ export const API_ENDPOINTS =  {
     CREATE: 'create',
     UPDATE: 'update',
     REMOVE: 'remove',
-    //
-    LOGIN: 'login',
-    CHANGE_PASS: 'change-pass',
-    FORGOT_PASS: 'forgot-pass'
   },
   VPS: {
     CONTROLLER: API_URL  + "vps/",

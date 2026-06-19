@@ -74,7 +74,8 @@ export class VPSComponent  {
       Storage: '',
       PricePerMonth: 0,
       Status: 1,
-      Email: ''
+      Email: '',
+      Category: 0
     };
   }
 
@@ -90,7 +91,7 @@ export class VPSComponent  {
     this.isEditing = true;
     this.formData = { 
       ...vps,
-      Email: this.auth.Email
+      Email: vps.Supplier.Email,
     };
     this.showModal = true;
   }
@@ -102,10 +103,9 @@ export class VPSComponent  {
 
   // Save (add or edit)
   async save() {
-    this.formData.Email = this.auth.Email;
     if(this.formData.Status) this.formData.Status = 1;
     else this.formData.Status = 0;
-    if (!this.formData.Name.trim() || !this.formData.CPU.trim() || !this.formData.RAM.trim()
+    if (!this.formData.Category.toString().trim() || !this.formData.Email.trim() || !this.formData.Name.trim() || !this.formData.CPU.trim() || !this.formData.RAM.trim()
       || !this.formData.Storage.trim() || !this.formData.Email.trim() || !this.formData.PricePerMonth) {
       this.showToast('Vui lòng điền đầy đủ các trường bắt buộc!', 'error');
       return;

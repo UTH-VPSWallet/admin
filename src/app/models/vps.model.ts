@@ -5,7 +5,19 @@ export interface VPSGetAllRes {
     RAM :string;
     Storage :string;
     PricePerMonth: number;
+    Category: number;
     Status: number;
+    Supplier: {
+        Email: string;
+        Name: string;
+        Logo: string;
+        Phone: string;
+        Location: string;
+    };
+    Evaluation: {
+        Rate: number;
+        TotalReview: number;
+    };
 }
 export interface VPSCreateReq {
     ID: number;
@@ -16,6 +28,7 @@ export interface VPSCreateReq {
     PricePerMonth: number;
     Status: number;
     Email: string;
+    Category: number;
 }
 export interface VPSUpdateReq {
     ID: number;

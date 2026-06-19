@@ -126,6 +126,27 @@
 
       <!-- Modal Body -->
       <div class="vps-modal__body">
+
+        <!-- Email & Category -->
+        <div class="vps-form-row">
+          <div class="vps-form-group">
+            <label class="vps-form-label">
+              Email Nhà cung cấp <span class="required">*</span>
+            </label>
+            <input type="text" class="vps-form-input" [(ngModel)]="formData.Email"
+              placeholder="VD: nhanhoa@gmail.com" />
+          </div>
+          <div class="vps-form-group">
+            <label class="vps-form-label">
+              Danh mục <span class="required">*</span>
+            </label>
+            <div class="vps-form-price-wrap">
+              <input type="number" class="vps-form-input vps-form-input--price" [(ngModel)]="formData.Category"
+                placeholder="100" min="0" />
+            </div>
+          </div>
+        </div>
+
         <!-- Name & RAM -->
         <div class="vps-form-row">
           <div class="vps-form-group">
@@ -187,17 +208,6 @@
             </div>
           </div>
         </div>
-
-        <!-- @if (isEditing) {
-          <div class="vps-form-row">
-            <div class="vps-form-group">
-              <label class="vps-form-label">Số đơn đã bán</label>
-              <input type="number" class="vps-form-input" [(ngModel)]="formData.sold"
-                placeholder="0" min="0" />
-            </div>
-            <div class="vps-form-group"></div>
-          </div>
-        } -->
       </div>
 
       <!-- Modal Footer -->
