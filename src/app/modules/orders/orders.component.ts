@@ -5,7 +5,7 @@ import { OrderService } from "../../services/order.service";
 import { LoginStorage } from "../../models/auth.model";
 import { LOCALSTORAGE } from "../../constants/text.constant";
 import { ResData } from "../../models/res.model";
-import { GetOrderBySupplierRes } from "../../models/order.model";
+import { GetOrderAllRes } from "../../models/order.model";
 
 export interface Order {
   id: string;
@@ -36,7 +36,7 @@ export class OrdersComponent {
   showAddDialog = false;
   addForm: Omit<Order, 'id'> = this.emptyForm();
 
-  orders: ResData<GetOrderBySupplierRes[]> = { Status: 0, Message: '', Data: [] };
+  orders: ResData<GetOrderAllRes[]> = { Status: 0, Message: '', Data: [] };
   auth: LoginStorage = { Email: '', Name: '', Token: '', Address: '', Dob: '' }; 
 
   constructor(
@@ -54,7 +54,7 @@ export class OrdersComponent {
       const local = localStorage.getItem(LOCALSTORAGE.AUTH);
       if (local) this.auth = JSON.parse(local);
     } catch(e) { console.error(e)}
-    this.orders = await this.orderService.GetAll({ Email: this.auth.Email });
+    this.orders = await this.orderService.GetAll();
   }
 
   openAddDialog() {
@@ -73,7 +73,7 @@ export class OrdersComponent {
   showEditDialog = false;
   editForm: Order = { id: '', customer: '', email: '', product: '', provider: '', amount: 0, months: 1, status: 'active', date: '' };
 
-  openEditDialog(order: GetOrderBySupplierRes) {
+  openEditDialog(order: GetOrderAllRes) {
     // this.editForm = { ...order };
     // this.showEditDialog = true;
   }
@@ -87,7 +87,7 @@ export class OrdersComponent {
   showDeleteDialog = false;
   deleteTarget: Order | null = null;
 
-  openDeleteDialog(order: GetOrderBySupplierRes) {
+  openDeleteDialog(order: GetOrderAllRes) {
     // this.deleteTarget = order;
     // this.showDeleteDialog = true;
   }

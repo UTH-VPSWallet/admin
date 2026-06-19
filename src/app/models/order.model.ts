@@ -1,5 +1,5 @@
 export interface GetOrderBySupplierReq { Email: string }
-export interface GetOrderBySupplierRes {
+export interface GetOrderAllRes {
   ID: number;
   CustomerName: string;
   CustomerEmail: string;

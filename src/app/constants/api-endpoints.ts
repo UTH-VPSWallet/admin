@@ -36,7 +36,7 @@ export const API_ENDPOINTS =  {
   },
   ORDER: {
     CONTROLLER: API_URL  + "order/",
-    GET_ALL: 'supplier/get-all',
-    ADD: 'supplier/add',
+    GET_ALL: 'admin/get-all',
+    ADD: 'admin/add',
   },
 }

@@ -3,7 +3,7 @@ import { lastValueFrom } from "rxjs";
 import { API_ENDPOINTS } from "../constants/api-endpoints";
 import { ApiService } from "./api.service";
 import { Res, ResData } from "../models/res.model";
-import { ChangePassReq, ForgotPassReq, ForgotPassRes, SupplierCreateReq, SupplierDeleteReq, SupplierGetAllRes, SupplierUpdateReq } from "../models/supplier.model";
+import { SupplierCreateReq, SupplierDeleteReq, SupplierGetAllRes, SupplierUpdateReq } from "../models/supplier.model";
 
 @Injectable({ providedIn: 'root' })
 export class SupplierService extends ApiService {
